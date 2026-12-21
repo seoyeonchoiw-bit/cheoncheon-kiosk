@@ -32,6 +32,8 @@ export type Screen = {
   guide: string[]
   /** 틀린 버튼을 눌렀을 때 문구. "괜찮아요!"로 시작 */
   wrong: (pressedId: string, targetIdx: number) => string
+  /** 키오스크 아래 띠에 보여 줄 지금까지 고른 내용 (예: 담은 메뉴·합계) */
+  status?: string
   /** 장바구니·결제처럼 "이전으로"를 보여 줄 화면 */
   allowBack?: boolean
   render: (ctx: ScreenCtx) => ReactNode

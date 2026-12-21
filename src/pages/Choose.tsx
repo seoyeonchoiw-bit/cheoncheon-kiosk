@@ -1,7 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Layout from '../components/Layout.tsx'
 import { CAFE_MISSIONS, TRAIN_MISSIONS } from '../data/missions.ts'
+import { loadRecords } from '../lib/records.ts'
+import { CHALLENGE_SEC } from '../practice/PracticeShell.tsx'
+
+/** 도전 모드가 열리는 혼자 해 보기 성공 횟수 */
+const UNLOCK_SOLO_WINS = 2
 
 // 화면 2. 연습 고르기 (docs/PRD.md 6장)
 export default function Choose() {
@@ -16,13 +21,24 @@ export default function Choose() {
     missions.findIndex((m) => m.id === params.get('mission')),
   )
   const [missionIdx, setMissionIdx] = useState(startIdx)
+  const [soloWins, setSoloWins] = useState<number | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    loadRecords().then(({ records }) => {
+      if (alive) setSoloWins(records.filter((r) => r.kind === kind && r.mode === 'solo' && r.success).length)
+    })
+    return () => {
+      alive = false
+    }
+  }, [kind])
 
   if (kind !== 'cafe' && kind !== 'train') return <Navigate to="/" replace />
 
   const isCafe = kind === 'cafe'
   const mission = missions[missionIdx % missions.length]
 
-  function start(mode: 'guide' | 'solo') {
+  function start(mode: 'guide' | 'solo' | 'challenge') {
     const q = new URLSearchParams({ mode, mission: mission.id, t: String(Date.now()) })
     if (isCafe) q.set('level', String(level))
     navigate(`/practice/${kind}?${q.toString()}`)
@@ -74,6 +90,16 @@ export default function Choose() {
         <button type="button" className="btn" onClick={() => start('solo')}>
           ✋ 혼자 해 보기 — 막히면 힌트를 드려요
         </button>
+        {soloWins !== null && soloWins >= UNLOCK_SOLO_WINS ? (
+          <button type="button" className="btn" onClick={() => start('challenge')}>
+            ⏱ 도전하기 — {CHALLENGE_SEC[kind]}초 안에, 뒤에 사람이 기다려요
+          </button>
+        ) : soloWins === null ? null : (
+          <button type="button" className="btn" disabled>
+            🔒 도전하기 — 혼자 해 보기를 {UNLOCK_SOLO_WINS}번 성공하면 열려요
+            {soloWins ? ` (${soloWins}/${UNLOCK_SOLO_WINS})` : ''}
+          </button>
+        )}
       </section>
     </Layout>
   )

@@ -9,7 +9,8 @@ import type { Mode } from '../practice/types.ts'
 // 화면 3. 카페 주문 연습 — 가상 「햇살다방」 (docs/PRD.md 6장)
 export default function CafePractice() {
   const [params] = useSearchParams()
-  const mode: Mode = params.get('mode') === 'solo' ? 'solo' : 'guide'
+  const m = params.get('mode')
+  const mode: Mode = m === 'solo' || m === 'challenge' ? m : 'guide'
   const level: 1 | 2 = params.get('level') === '2' ? 2 : 1
   const mission = findCafeMission(params.get('mission'))
   const scenario = useMemo(() => buildCafeScenario(mission, level), [mission, level])

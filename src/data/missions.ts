@@ -71,3 +71,18 @@ export function findCafeMission(id: string | null): CafeMission {
 export function findTrainMission(id: string | null): TrainMission {
   return TRAIN_MISSIONS.find((m) => m.id === id) ?? TRAIN_MISSIONS[0]
 }
+
+export type AnyMission = CafeMission | TrainMission
+
+/** 링크로 받은 미션 id 찾기 (없으면 null) */
+export function findAnyMission(id: string | null): AnyMission | null {
+  return [...CAFE_MISSIONS, ...TRAIN_MISSIONS].find((m) => m.id === id) ?? null
+}
+
+/** 손주 미션 링크에서 고르는 "보내는 사람" (자유 입력 없이 고르기만 → 개인정보 없음) */
+export const SENDERS = ['손녀', '손자', '딸', '아들', '가족'] as const
+export type Sender = (typeof SENDERS)[number]
+
+export function parseSender(v: string | null): Sender | null {
+  return (SENDERS as readonly string[]).includes(v ?? '') ? (v as Sender) : null
+}

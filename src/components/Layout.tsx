@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { applyBigText, isBigText } from '../lib/bigText.ts'
 import { Link, useNavigate } from 'react-router-dom'
 
 type LayoutProps = {
@@ -16,6 +18,7 @@ export const NOTICE_TEXT =
 
 export default function Layout({ children, homeLabel = '처음으로', onHome, hideHome }: LayoutProps) {
   const navigate = useNavigate()
+  const [big, setBig] = useState(isBigText)
 
   return (
     <div className="app">
@@ -23,11 +26,24 @@ export default function Layout({ children, homeLabel = '처음으로', onHome, h
         <Link to="/" className="topbar__name">
           천천히 키오스크
         </Link>
+        <div className="topbar__right">
+        <button
+          type="button"
+          className="topbar__home"
+          aria-pressed={big}
+          onClick={() => {
+            applyBigText(!big)
+            setBig(!big)
+          }}
+        >
+          {big ? '글씨 작게' : '글씨 크게'}
+        </button>
         {!hideHome && (
           <button type="button" className="topbar__home" onClick={onHome ?? (() => navigate('/'))}>
             {homeLabel}
           </button>
         )}
+        </div>
       </header>
       <main className="content">{children}</main>
       <footer className="notice">{NOTICE_TEXT}</footer>

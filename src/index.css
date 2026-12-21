@@ -946,3 +946,315 @@ input {
   font-weight: 800;
   transform: rotate(10deg);
 }
+
+/* ---------- 8단계: 미션 링크·도전·글씨 크게 ---------- */
+.topbar__right {
+  display: flex;
+  gap: 8px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  min-height: 56px;
+  min-width: 72px;
+  padding: 0 18px;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip--on,
+.mission-pick--on {
+  background: var(--go);
+  border-color: var(--go-dark);
+  color: #ffffff;
+}
+
+.mission-pick {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.link-box {
+  padding: 10px 12px;
+  border: 2px dashed var(--line-soft);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text-soft);
+  word-break: break-all;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.timer__left {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.timer__left--low {
+  color: var(--warm);
+}
+
+.timer__queue {
+  font-size: 26px;
+  letter-spacing: -4px;
+}
+
+.timer__label {
+  font-size: var(--font-small);
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.k-popup-wrap--over {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 5;
+}
+
+/* 글씨 크게: 화면 전체를 한 단계 키움 */
+html.big-text .app {
+  zoom: 1.2;
+}
+
+/* =========================================================
+   진짜 키오스크 느낌 (가상 기계 디자인 — 특정 회사 화면을 본뜨지 않음)
+   검은 기계 테두리 + 화면 위 가게 띠 + 아래 담은 내용 띠 + 카드·영수증 구멍
+   어르신 기준(글씨 크기·테두리·대비)은 그대로 유지
+   ========================================================= */
+.machine {
+  --accent: #6b3a10; /* 카페: 진한 갈색 (흰 글씨 대비 약 9:1) */
+  --accent-soft: #fbefe2;
+  padding: 10px 10px 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #3a3a40 0%, #26262b 100%);
+  box-shadow:
+    0 10px 0 #18181b,
+    0 14px 24px rgba(0, 0, 0, 0.18);
+}
+
+.machine--train {
+  --accent: #173a73; /* 기차: 남색 (흰 글씨 대비 약 11:1) */
+  --accent-soft: #e8eefa;
+}
+
+.machine__top {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0 8px;
+}
+
+.machine__cam {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111114;
+  box-shadow: 0 0 0 2px #4a4a52;
+}
+
+.machine .kiosk {
+  min-height: 420px;
+  padding: 0 14px 14px;
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px #111114;
+  overflow: hidden;
+}
+
+/* 화면 맨 위 가게 이름 띠 */
+.machine .kiosk__head {
+  margin: 0 -14px;
+  padding: 12px 16px;
+  border-bottom: none;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.machine .kiosk__store {
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.machine .kiosk__sub {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.machine .kiosk > .kiosk__question:first-child {
+  margin-top: 14px;
+}
+
+/* 분류 탭: 화면 폭 가득 */
+.machine .k-tabs {
+  margin: 0 -14px;
+  padding: 8px 10px;
+  gap: 6px;
+  background: var(--accent-soft);
+  border-bottom: 2px solid #d8cfc4;
+}
+
+.machine .k-tab {
+  border-width: 2px;
+  background: #ffffff;
+}
+
+.machine .k-tab--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* 메뉴 카드: 위쪽 그림 칸 + 이름 + 가격 */
+.machine .menu-card {
+  padding: 0 0 10px;
+  gap: 2px;
+  overflow: hidden;
+  border-width: 2px;
+  border-color: #3a3a3a;
+}
+
+.machine .menu-card__emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  margin-bottom: 6px;
+  background: var(--accent-soft);
+  font-size: 44px;
+}
+
+.machine .menu-card__price {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.machine .k-btn {
+  border-width: 2px;
+  border-color: #3a3a3a;
+  box-shadow: 0 3px 0 #c9c2b8;
+}
+
+.machine .k-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #c9c2b8;
+}
+
+.machine .k-btn--warm {
+  border-color: var(--warm);
+}
+
+.machine .k-btn--cool {
+  border-color: var(--cool);
+}
+
+.machine .k-btn--go {
+  border-color: var(--go-dark);
+  box-shadow: 0 4px 0 var(--go-dark);
+}
+
+/* 지금 눌러야 할 버튼 강조는 기존 노란 테두리를 그대로 (box-shadow 위에 덮어씀) */
+.machine .is-target {
+  box-shadow: 0 0 0 6px var(--guide);
+}
+
+/* 팝업은 화면 전체를 덮는 느낌 */
+.machine .k-popup-wrap {
+  margin: 0 -14px;
+  border-radius: 0;
+}
+
+.machine .k-popup-wrap--over {
+  margin: 0;
+}
+
+/* 화면 맨 아래 담은 내용 띠 */
+.kiosk__status {
+  margin: auto -14px -14px;
+  padding: 10px 16px;
+  background: #26262b;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 기계 아래 카드 꽂는 곳·영수증 나오는 곳 (장식) */
+.machine__bottom {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px 14px;
+}
+
+.machine__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #c9c9d1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.machine__hole {
+  width: 64px;
+  height: 8px;
+  border-radius: 4px;
+  background: #0d0d10;
+  box-shadow: 0 0 0 2px #55555e;
+}
+
+.machine__hole--wide {
+  width: 88px;
+}
+
+/* 완료 화면 */
+.machine .kiosk--done {
+  padding-top: 18px;
+}
+
+/* 상단 바: 좁은 화면에서도 버튼이 한 줄로 */
+.topbar {
+  padding: 10px 12px;
+}
+
+.topbar__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__home {
+  white-space: nowrap;
+  padding: 0 12px;
+}
+
+.topbar__right {
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .topbar__name {
+    font-size: 14px;
+  }
+}

@@ -9,7 +9,8 @@ import type { Mode } from '../practice/types.ts'
 // 화면 4. 기차표 예매 연습 — 가상 「한빛역」 발매기 (docs/PRD.md 6장)
 export default function TrainPractice() {
   const [params] = useSearchParams()
-  const mode: Mode = params.get('mode') === 'solo' ? 'solo' : 'guide'
+  const m = params.get('mode')
+  const mode: Mode = m === 'solo' || m === 'challenge' ? m : 'guide'
   const mission = findTrainMission(params.get('mission'))
   const scenario = useMemo(() => buildTrainScenario(mission), [mission])
   const info = TICKET_INFO(mission)

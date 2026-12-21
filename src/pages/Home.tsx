@@ -80,6 +80,9 @@ export default function Home() {
             <button type="button" className="btn btn--sub" onClick={() => navigate('/records')}>
               내 기록 보기
             </button>
+            <button type="button" className="link-btn" onClick={() => navigate('/family')}>
+              💌 가족에게 미션 받기 · 보내기
+            </button>
           </div>
         </>
       )}

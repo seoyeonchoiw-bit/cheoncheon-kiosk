@@ -315,5 +315,17 @@ export function buildTrainScenario(m: TrainMission): Scenario {
       ),
   })
 
+  // 발매기 아래 띠: 지금까지 고른 예매 내용
+  const parts: Record<string, string> = {
+    start: `🎫 ${START_STATION}에서 출발`,
+    station: `🎫 ${START_STATION} → ?`,
+    date: `🎫 ${START_STATION} → ${dest.name}`,
+    time: `🎫 ${START_STATION} → ${dest.name} · ${day.name}`,
+    people: `🎫 ${dest.name} · ${day.name} ${train.depart}`,
+    seat: `🎫 ${dest.name} · ${day.name} ${train.depart} · 어르신 ${m.seniors}명`,
+    pay: `🎫 ${dest.name} · ${day.name} ${train.depart} · ${formatWon(info.fare)}`,
+  }
+  for (const sc of screens) sc.status = parts[sc.id]
+
   return { kind: 'train', missionText: m.text, barLabels: BAR, screens }
 }

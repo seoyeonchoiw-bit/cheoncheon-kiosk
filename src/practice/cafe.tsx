@@ -394,5 +394,15 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
       ),
   })
 
+  // 키오스크 아래 띠: 그 화면에 들어왔을 때 장바구니에 담긴 것
+  const drinkLabel = drink.hasOptions ? `${drink.name}(${tempLabel}·${sizeLabel})` : drink.name
+  for (const sc of screens) {
+    if (sc.id === 'place' || sc.id === 'menu') sc.status = '🛒 담은 메뉴 없음'
+    else if (sc.id === 'temp') sc.status = `🛒 ${drink.name} 고르는 중`
+    else if (sc.id === 'size' || sc.id === 'dessert-popup' || sc.id === 'dessert-pick')
+      sc.status = `🛒 ${drinkLabel} · ${formatWon(drinkPrice)}`
+    else sc.status = `🛒 ${lines.length}개 · 합계 ${formatWon(total)}`
+  }
+
   return { kind: 'cafe', missionText: m.text, barLabels: BAR, screens }
 }
