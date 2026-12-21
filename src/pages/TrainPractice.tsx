@@ -1,20 +1,44 @@
-import { useNavigate } from 'react-router-dom'
-import Layout from '../components/Layout.tsx'
-import StepBar from '../components/StepBar.tsx'
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { findTrainMission } from '../data/missions.ts'
+import { START_STATION } from '../data/stations.ts'
+import PracticeShell from '../practice/PracticeShell.tsx'
+import { TICKET_INFO, buildTrainScenario } from '../practice/train.tsx'
+import type { Mode } from '../practice/types.ts'
 
 // 화면 4. 기차표 예매 연습 — 가상 「한빛역」 발매기 (docs/PRD.md 6장)
-// 6단계에서 실제 예매 흐름을 채웁니다. 지금은 뼈대만.
 export default function TrainPractice() {
-  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const mode: Mode = params.get('mode') === 'solo' ? 'solo' : 'guide'
+  const mission = findTrainMission(params.get('mission'))
+  const scenario = useMemo(() => buildTrainScenario(mission), [mission])
+  const info = TICKET_INFO(mission)
 
   return (
-    <Layout homeLabel="연습 그만하기">
-      <StepBar steps={['도착역', '날짜', '시간', '인원', '좌석', '결제', '완료']} current={0} />
-      <div className="placeholder">한빛역 발매기 화면이 여기에 들어가요.</div>
-      <p className="guide-bar">👉 이 화면은 준비 중이에요. 아래 버튼으로 기록 화면을 볼 수 있어요.</p>
-      <button type="button" className="btn btn--go" onClick={() => navigate('/records')}>
-        기록 화면 보기
-      </button>
-    </Layout>
+    <PracticeShell
+      key={`${mission.id}-${mode}-${params.get('t') ?? ''}`}
+      scenario={scenario}
+      mode={mode}
+      level={1}
+      missionId={mission.id}
+      doneTitle="표를 잘 사셨어요!"
+      againPath={`/choose/train?mission=${mission.id}`}
+      doneArt={(no) => (
+        <div className="ticket">
+          <span className="ticket__stamp">연습용</span>
+          <span className="ticket__title">승차권</span>
+          <span className="ticket__route">
+            {START_STATION} → {info.dest.name}
+          </span>
+          <span>
+            {info.date} {info.train.depart} 출발
+          </span>
+          <span>
+            {info.train.name} · 3호차 {Number(no) % 40 + 1}번
+          </span>
+          <span>어르신 {mission.seniors}명</span>
+        </div>
+      )}
+    />
   )
 }

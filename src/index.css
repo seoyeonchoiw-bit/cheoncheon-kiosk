@@ -861,3 +861,88 @@ input {
   font-size: 22px;
   font-weight: 800;
 }
+
+/* ---------- 기차 발매기 ---------- */
+.train-from {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f3ebe0;
+}
+
+.k-row {
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 16px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.k-row__main {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.people-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.summary-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  padding: 12px;
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.summary-list dt {
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.summary-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ticket {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  padding: 18px 16px;
+  border: 3px solid var(--cool);
+  border-radius: 12px;
+  background: #eef4fb;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.ticket__title {
+  font-size: var(--font-small);
+  font-weight: 800;
+  color: var(--cool);
+}
+
+.ticket__route {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.ticket__stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border: 3px solid var(--warm);
+  border-radius: 8px;
+  color: var(--warm);
+  font-weight: 800;
+  transform: rotate(10deg);
+}

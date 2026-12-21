@@ -80,7 +80,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
             </div>
           </div>
           <p className="done__stamp" aria-label="도장 하나를 받았어요">
-            <span className="stamp">☕</span> 도장 하나를 받았어요!
+            <span className="stamp">{scenario.kind === 'train' ? '🚆' : '☕'}</span> 도장 하나를 받았어요!
           </p>
         </div>
         <p className="guide-bar">정말 잘하셨어요! 🎉</p>
