@@ -220,7 +220,12 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   return (
     <Layout homeLabel="연습 그만하기" onHome={quit}>
       <StepBar steps={scenario.barLabels} current={p.screen.bar} />
-      {mode !== 'guide' && <p className="mission-mini">미션: {scenario.missionText}</p>}
+      {mode !== 'guide' && (
+        <p className="mission-mini">
+          <span className="mission-mini__tag">미션</span>
+          {scenario.missionText}
+        </p>
+      )}
       {isChallenge && (
         <div className="timer" role="timer" aria-label={`남은 시간 ${left}초`}>
           <span className={`timer__left${left <= EXTEND_AT ? ' timer__left--low' : ''}`}>⏱ {left}초</span>
@@ -233,12 +238,18 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
 
       {p.feedback ? (
         <p className="feedback" role="status" aria-live="polite">
-          {p.feedback}
+          <span className="feedback__icon" aria-hidden="true">
+            💛
+          </span>
+          <span>{p.feedback}</span>
         </p>
       ) : (
         p.hintOn && (
           <p className="guide-bar" aria-live="polite">
-            👉 {p.guideText}
+            <span className="guide-bar__icon" aria-hidden="true">
+              👉
+            </span>
+            <span>{p.guideText}</span>
           </p>
         )
       )}

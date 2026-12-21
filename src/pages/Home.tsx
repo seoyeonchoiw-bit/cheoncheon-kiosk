@@ -31,13 +31,16 @@ export default function Home() {
 
   return (
     <Layout hideHome>
-      <div>
-        <h1 className="title">천천히 키오스크</h1>
-        <p className="subtitle">뒤에 아무도 없어요. 천천히 연습해 보세요.</p>
-      </div>
+      <section className="hero">
+        <div className="hero__badge" aria-hidden="true">
+          🐢
+        </div>
+        <h1 className="hero__title">천천히 키오스크</h1>
+        <p className="hero__sub">뒤에 아무도 없어요. 천천히 연습해 보세요.</p>
+      </section>
 
       {askName ? (
-        <form className="field" onSubmit={handleSubmit}>
+        <form className="panel field" onSubmit={handleSubmit}>
           <label className="field__label" htmlFor="nickname">
             부르기 편한 이름을 적어 주세요
           </label>
@@ -57,8 +60,10 @@ export default function Home() {
         </form>
       ) : (
         <>
-          <p className="section-title">
-            {nickname}님, 반가워요!{' '}
+          <div className="greet">
+            <p className="greet__text">
+              <strong>{nickname}</strong>님, 반가워요!
+            </p>
             <button
               type="button"
               className="link-btn"
@@ -69,28 +74,40 @@ export default function Home() {
             >
               이름 바꾸기
             </button>
-          </p>
+          </div>
+
           <div className="btn-stack">
-            <button type="button" className="btn btn--big" onClick={() => navigate('/choose/cafe')}>
-              ☕ 카페에서 주문해 보기
+            <ActionCard
+              icon="☕"
+              tone="cafe"
+              title="카페에서 주문해 보기"
+              sub="햇살다방 · 메뉴부터 결제까지"
+              onClick={() => navigate('/choose/cafe')}
+            />
+            <ActionCard
+              icon="🚆"
+              tone="train"
+              title="기차표 사 보기"
+              sub="한빛역 발매기 · 역부터 좌석까지"
+              onClick={() => navigate('/choose/train')}
+            />
+          </div>
+
+          <div className="quick-row">
+            <button type="button" className="quick" onClick={() => navigate('/records')}>
+              <span aria-hidden="true">📒</span> 내 기록
             </button>
-            <button type="button" className="btn btn--big" onClick={() => navigate('/choose/train')}>
-              🚆 기차표 사 보기
-            </button>
-            <button type="button" className="btn btn--sub" onClick={() => navigate('/records')}>
-              내 기록 보기
-            </button>
-            <button type="button" className="link-btn" onClick={() => navigate('/family')}>
-              💌 가족에게 미션 받기 · 보내기
+            <button type="button" className="quick" onClick={() => navigate('/family')}>
+              <span aria-hidden="true">💌</span> 가족 미션
             </button>
           </div>
         </>
       )}
 
       <section className="btn-stack" aria-label="알고 계셨나요?">
-        <h2 className="section-title">알고 계셨나요?</h2>
+        <h2 className="eyebrow">알고 계셨나요?</h2>
         {STATS.map((s) => (
-          <div key={s.number} className="card stat">
+          <div key={s.number} className="panel stat">
             <span className="stat__number">{s.number}</span>
             <span>{s.text}</span>
             <span className="stat__source">
@@ -100,5 +117,30 @@ export default function Home() {
         ))}
       </section>
     </Layout>
+  )
+}
+
+type ActionCardProps = {
+  icon: string
+  tone: 'cafe' | 'train'
+  title: string
+  sub: string
+  onClick: () => void
+}
+
+function ActionCard({ icon, tone, title, sub, onClick }: ActionCardProps) {
+  return (
+    <button type="button" className={`action action--${tone}`} onClick={onClick}>
+      <span className="action__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="action__text">
+        <span className="action__title">{title}</span>
+        <span className="action__sub">{sub}</span>
+      </span>
+      <span className="action__arrow" aria-hidden="true">
+        ›
+      </span>
+    </button>
   )
 }

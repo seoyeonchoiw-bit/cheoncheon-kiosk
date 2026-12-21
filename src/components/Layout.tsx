@@ -24,6 +24,9 @@ export default function Layout({ children, homeLabel = '처음으로', onHome, h
     <div className="app">
       <header className="topbar">
         <Link to="/" className="topbar__name">
+          <span className="logo-mark" aria-hidden="true">
+            🐢
+          </span>
           천천히 키오스크
         </Link>
         <div className="topbar__right">
