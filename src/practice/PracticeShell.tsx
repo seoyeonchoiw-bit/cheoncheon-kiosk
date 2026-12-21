@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Layout from '../components/Layout.tsx'
 import StepBar from '../components/StepBar.tsx'
 import { formatDuration } from '../lib/format.ts'
-import { saveLocalRecord } from '../lib/records.ts'
+import { saveRecord } from '../lib/records.ts'
 import type { Mode, Scenario } from './types.ts'
 import { usePractice } from './usePractice.ts'
 
@@ -24,6 +24,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   const navigate = useNavigate()
   const p = usePractice(scenario, mode)
   const saved = useRef(false)
+  const [saveState, setSaveState] = useState<'saving' | 'online' | 'local'>('saving')
   const orderNo = useMemo(() => String(Math.floor(Math.random() * 900) + 100), [])
 
   const base = { kind: scenario.kind, mode, level, mission_id: missionId }
@@ -31,7 +32,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   useEffect(() => {
     if (!p.result || saved.current) return
     saved.current = true
-    saveLocalRecord({
+    saveRecord({
       kind: scenario.kind,
       mode,
       level,
@@ -40,7 +41,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
       mistakes: p.result.mistakes,
       mistakes_by_step: p.result.mistakesByStep,
       success: true,
-    })
+    }).then((r) => setSaveState(r.online ? 'online' : 'local'))
   }, [p.result, scenario.kind, mode, level, missionId])
 
   function quit() {
@@ -48,7 +49,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
     if (p.touched && !p.result && !saved.current) {
       saved.current = true
       const snap = p.snapshot()
-      saveLocalRecord({
+      void saveRecord({
         ...base,
         duration_sec: snap.durationSec,
         mistakes: snap.mistakes,
@@ -83,6 +84,11 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
           </p>
         </div>
         <p className="guide-bar">정말 잘하셨어요! 🎉</p>
+        <p className="save-note" role="status">
+          {saveState === 'saving' && '기록을 저장하고 있어요…'}
+          {saveState === 'online' && '✔ 기록을 저장했어요.'}
+          {saveState === 'local' && '지금은 기록이 이 휴대폰에만 저장돼요. 연습은 그대로 할 수 있어요.'}
+        </p>
         <div className="btn-stack">
           <button type="button" className="btn btn--go btn--big" onClick={() => navigate('/records')}>
             내 기록 보기

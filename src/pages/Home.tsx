@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Layout from '../components/Layout.tsx'
 import { STATS } from '../data/stats.ts'
 import { getNickname, NICKNAME_MAX, saveNickname } from '../lib/nickname.ts'
+import { syncNickname, syncPending } from '../lib/records.ts'
 
 // 화면 1. 시작 (docs/PRD.md 6장)
 export default function Home() {
@@ -13,11 +14,17 @@ export default function Home() {
   const [editing, setEditing] = useState(false)
   const tooLong = draft.trim().length > NICKNAME_MAX
 
+  // 첫 화면이 뜨면 손님 번호를 미리 받아 두고, 못 보낸 기록이 있으면 다시 보냄
+  useEffect(() => {
+    if (getNickname() !== null) void syncPending()
+  }, [])
+
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (tooLong) return
     setNickname(saveNickname(draft))
     setEditing(false)
+    void syncNickname()
   }
 
   const askName = nickname === null || editing

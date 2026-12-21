@@ -768,3 +768,96 @@ input {
     opacity: 1;
   }
 }
+
+/* ---------- 기록 화면 ---------- */
+.save-note {
+  font-size: var(--font-small);
+  font-weight: 700;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.demo-banner {
+  padding: 12px 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--guide-bg);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.stamps {
+  font-size: 26px;
+  letter-spacing: 2px;
+  word-break: break-all;
+}
+
+.badge {
+  font-weight: 800;
+  color: var(--go);
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history__item {
+  padding: 14px 16px;
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.history__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.history__date {
+  font-size: var(--font-small);
+  color: var(--text-soft);
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border: 2px solid var(--line-soft);
+  border-radius: 999px;
+  font-size: var(--font-small);
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.tag--ok {
+  border-color: var(--go);
+  color: var(--go);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress--sub {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line-soft);
+}
+
+.progress__line {
+  font-size: 22px;
+  font-weight: 800;
+}
