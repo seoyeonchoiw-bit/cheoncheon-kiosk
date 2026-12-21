@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { MascotArt } from '../art/CafeArt.tsx'
 import Layout from '../components/Layout.tsx'
 import StepBar from '../components/StepBar.tsx'
 import { parseSender } from '../data/missions.ts'
@@ -20,6 +21,8 @@ type Props = {
   doneArt: (orderNo: string) => ReactNode
   doneTitle: string
   againPath: string
+  /** 처음에 보여 줄 대기 화면 광고 포스터 */
+  poster: ReactNode
 }
 
 /** 도전 모드 제한 시간 (넉넉하게, docs/PRD.md 5-2 N2) */
@@ -28,7 +31,7 @@ const EXTEND_AT = 20
 const EXTEND_BY = 60
 
 // 카페·기차 연습이 함께 쓰는 틀: 단계 막대, 키오스크 화면, 안내 띠, 완료 화면
-export default function PracticeShell({ scenario, mode, level, missionId, doneArt, doneTitle, againPath }: Props) {
+export default function PracticeShell({ scenario, mode, level, missionId, doneArt, doneTitle, againPath, poster }: Props) {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const sender = parseSender(params.get('from'))
@@ -36,6 +39,8 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   const saved = useRef(false)
   const [saveState, setSaveState] = useState<'saving' | 'online' | 'local'>('saving')
   const [shareMsg, setShareMsg] = useState<string | null>(null)
+  // 진짜 키오스크처럼: 대기 화면(광고) → 미션 카드 → 연습 시작
+  const [phase, setPhase] = useState<'poster' | 'mission' | 'play'>('poster')
   const orderNo = useMemo(() => String(Math.floor(Math.random() * 900) + 100), [])
 
   // ---- 도전 모드 타이머 ----
@@ -49,10 +54,10 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   const base = { kind: scenario.kind, mode, level, mission_id: missionId }
 
   useEffect(() => {
-    if (!isChallenge || p.result || timeUp || askExtend) return
+    if (!isChallenge || phase !== 'play' || p.result || timeUp || askExtend) return
     const id = window.setInterval(() => setLeft((l) => l - 1), 1000)
     return () => window.clearInterval(id)
-  }, [isChallenge, p.result, timeUp, askExtend])
+  }, [isChallenge, phase, p.result, timeUp, askExtend])
 
   useEffect(() => {
     if (!isChallenge || p.result || timeUp) return
@@ -186,7 +191,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
           </p>
         </div>
         </div>
-        <p className="guide-bar">{isChallenge ? '도전 성공! 정말 대단하세요! 🏅' : '정말 잘하셨어요! 🎉'}</p>
+        <Helper tone="guide">{isChallenge ? '도전 성공! 정말 대단하세요! 🏅' : '정말 잘하셨어요! 🎉'}</Helper>
         <p className="save-note" role="status">
           {saveState === 'saving' && '기록을 저장하고 있어요…'}
           {saveState === 'online' && '✔ 기록을 저장했어요.'}
@@ -218,15 +223,15 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   const waiting = Math.min(5, 1 + Math.floor((limit - left) / 20))
 
   return (
-    <Layout homeLabel="연습 그만하기" onHome={quit}>
-      <StepBar steps={scenario.barLabels} current={p.screen.bar} />
-      {mode !== 'guide' && (
+    <Layout homeLabel="연습 그만하기" onHome={quit} immersive>
+      {phase === 'play' && <StepBar steps={scenario.barLabels} current={p.screen.bar} />}
+      {phase === 'play' && mode !== 'guide' && (
         <p className="mission-mini">
           <span className="mission-mini__tag">미션</span>
           {scenario.missionText}
         </p>
       )}
-      {isChallenge && (
+      {isChallenge && phase === 'play' && (
         <div className="timer" role="timer" aria-label={`남은 시간 ${left}초`}>
           <span className={`timer__left${left <= EXTEND_AT ? ' timer__left--low' : ''}`}>⏱ {left}초</span>
           <span className="timer__queue" aria-hidden="true">
@@ -236,28 +241,57 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
         </div>
       )}
 
-      {p.feedback ? (
-        <p className="feedback" role="status" aria-live="polite">
-          <span className="feedback__icon" aria-hidden="true">
-            💛
-          </span>
-          <span>{p.feedback}</span>
-        </p>
+      {phase !== 'play' ? (
+        <Helper tone="guide">
+          {phase === 'poster'
+            ? '안녕하세요, 저는 천천이예요. 키오스크는 처음에 이런 광고 화면이 나와요. 화면 아무 곳이나 눌러 보세요.'
+            : "미션을 읽어 보시고, 초록색 '시작하기'를 눌러 보세요. 천천히 하셔도 돼요."}
+        </Helper>
+      ) : p.feedback ? (
+        <Helper tone="feedback">{p.feedback}</Helper>
       ) : (
-        p.hintOn && (
-          <p className="guide-bar" aria-live="polite">
-            <span className="guide-bar__icon" aria-hidden="true">
-              👉
-            </span>
-            <span>{p.guideText}</span>
-          </p>
-        )
+        p.hintOn && <Helper tone="guide">{p.guideText}</Helper>
       )}
 
       <div className={`machine machine--${scenario.kind}`}>
       <div className="machine__top" aria-hidden="true">
         <span className="machine__cam" />
       </div>
+      {phase === 'poster' ? (
+        <div className="kiosk kiosk--poster">
+          <button type="button" className="poster-tap" onClick={() => setPhase('mission')}>
+            {poster}
+            <span className="poster-tap__hint">
+              <span aria-hidden="true">👆</span> 화면을 눌러 주세요
+            </span>
+          </button>
+        </div>
+      ) : phase === 'mission' ? (
+        <div className="kiosk kiosk--mission">
+          <div className="mission-card" role="dialog" aria-label="오늘의 미션">
+            <MascotArt className="mission-card__mascot" />
+            <span className="mission-card__label">오늘의 미션</span>
+            <p className="mission-card__text">{scenario.missionText}</p>
+            <p className="mission-card__note">
+              {mode === 'guide'
+                ? '누를 곳을 노란 테두리로 알려 드려요.'
+                : mode === 'solo'
+                  ? '이번엔 혼자 해 봐요. 두 번 막히면 힌트를 켜 드려요.'
+                  : `${limit}초 안에 해 봐요. 시간이 모자라면 연장할 수 있어요.`}
+            </p>
+            <button
+              type="button"
+              className="k-btn k-btn--go"
+              onClick={() => {
+                p.resetClock()
+                setPhase('play')
+              }}
+            >
+              시작하기
+            </button>
+          </div>
+        </div>
+      ) : (
       <div className="kiosk" key={p.screen.id}>
         {p.screen.render(p.ctx)}
         {p.screen.status && <p className="kiosk__status">{p.screen.status}</p>}
@@ -293,6 +327,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
           </div>
         )}
       </div>
+      )}
       <div className="machine__bottom" aria-hidden="true">
         <span className="machine__slot">
           <span className="machine__hole" />
@@ -305,11 +340,21 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
       </div>
       </div>
 
-      {p.screen.allowBack && (
+      {phase === 'play' && p.screen.allowBack && (
         <button type="button" className="btn btn--sub" onClick={p.back}>
           ← 이전으로
         </button>
       )}
     </Layout>
+  )
+}
+
+/** 도우미 거북이 「천천이」가 말풍선으로 안내 */
+function Helper({ tone, children }: { tone: 'guide' | 'feedback'; children: ReactNode }) {
+  return (
+    <div className={`helper helper--${tone}`} role="status" aria-live="polite">
+      <MascotArt className="helper__mascot" />
+      <p className="helper__bubble">{children}</p>
+    </div>
   )
 }

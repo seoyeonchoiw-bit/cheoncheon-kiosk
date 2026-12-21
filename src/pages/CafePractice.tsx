@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { STORE_NAME } from '../data/menu.ts'
 import { findCafeMission } from '../data/missions.ts'
+import { MenuArt, SunLogo } from '../art/CafeArt.tsx'
 import PracticeShell from '../practice/PracticeShell.tsx'
 import { buildCafeScenario } from '../practice/cafe.tsx'
 import type { Mode } from '../practice/types.ts'
@@ -24,9 +25,24 @@ export default function CafePractice() {
       missionId={mission.id}
       doneTitle="주문이 끝났어요!"
       againPath={`/choose/cafe?mission=${mission.id}`}
+      poster={
+        <div className="poster poster--cafe">
+          <span className="poster__store">
+            <SunLogo /> {STORE_NAME}
+          </span>
+          <span className="poster__tag">오늘의 추천</span>
+          <span className="poster__art">
+            <MenuArt id="yuja" temp="hot" />
+          </span>
+          <span className="poster__name">따뜻한 유자차</span>
+          <span className="poster__price">3,500원</span>
+        </div>
+      }
       doneArt={(no) => (
         <div className="receipt">
-          <span className="receipt__store">☀️ {STORE_NAME}</span>
+          <span className="receipt__store">
+            <SunLogo /> {STORE_NAME}
+          </span>
           <span className="receipt__label">연습 주문번호</span>
           <span className="receipt__no">{no}</span>
         </div>

@@ -1792,3 +1792,363 @@ body {
 .demo-banner {
   border: 2px dashed var(--guide);
 }
+
+/* =========================================================
+   그림 키오스크: 햇살다방 일러스트·대기 화면·미션 카드·천천이
+   ========================================================= */
+.art,
+.art-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-sun {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.kiosk__store,
+.receipt__store,
+.poster__store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-mark {
+  background: #e9f5ec;
+}
+
+.logo-mark__img {
+  width: 30px;
+  height: 30px;
+}
+
+.hero__badge {
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.hero__mascot {
+  width: 54px;
+  height: 54px;
+}
+
+/* 메뉴 카드 그림 */
+.machine .menu-card__emoji {
+  height: 92px;
+  padding: 8px 10px 2px;
+  background: radial-gradient(circle at 50% 60%, #fff7ea 0%, #f6ead8 100%);
+}
+
+.menu-card__emoji .art {
+  max-width: 120px;
+  margin: 0 auto;
+}
+
+.k-art {
+  display: block;
+  width: 96px;
+  height: 80px;
+}
+
+.k-art--sm {
+  width: 68px;
+  height: 58px;
+  margin-top: 22px;
+}
+
+.k-popup__art {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  height: 64px;
+  margin-bottom: 4px;
+}
+
+.cart__line {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.cart__art {
+  width: 64px;
+  height: 54px;
+  border-radius: 12px;
+  background: #f6ead8;
+  padding: 2px;
+}
+
+.cart__controls {
+  grid-column: 1 / -1;
+}
+
+/* 대기 화면 광고 포스터 */
+.kiosk--poster,
+.kiosk--mission {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.poster-tap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 460px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.poster {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 16px 20px;
+  text-align: center;
+}
+
+.poster--cafe {
+  background: radial-gradient(circle at 50% 45%, #fff3d6 0%, #f8d98f 55%, #eab55a 100%);
+  color: #4a2608;
+}
+
+.poster--train {
+  background: linear-gradient(180deg, #e8f0fb 0%, #c9dbf3 100%);
+  color: #173a73;
+}
+
+.poster__store {
+  align-self: flex-start;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.poster__tag {
+  margin-top: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.poster__art {
+  width: 200px;
+  height: 170px;
+}
+
+.poster__art--wide {
+  width: 260px;
+  height: 160px;
+}
+
+.poster__name {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.poster__price {
+  font-size: 26px;
+  font-weight: 900;
+  color: #8a1c12;
+}
+
+.poster--train .poster__price {
+  color: #173a73;
+}
+
+.poster-tap__hint {
+  display: block;
+  padding: 18px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  animation: tap-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes tap-blink {
+  50% {
+    background: #3b3b40;
+  }
+}
+
+/* 미션 카드 */
+.kiosk--mission {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  background: rgba(30, 30, 34, 0.55) !important;
+}
+
+.mission-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 28px);
+  padding: 44px 18px 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.mission-card__mascot {
+  position: absolute;
+  top: -40px;
+  width: 80px;
+  height: 80px;
+}
+
+.mission-card__label {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--guide-bg);
+  border: 2px solid var(--guide);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mission-card__text {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mission-card__note {
+  color: var(--text-soft);
+  font-size: 18px;
+}
+
+.mission-card .k-btn {
+  width: 100%;
+}
+
+/* 도우미 천천이 말풍선 */
+.helper {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.helper__mascot {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+}
+
+.helper__bubble {
+  position: relative;
+  flex: 1;
+  padding: 14px 16px;
+  border: 2px solid var(--guide);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--guide-bg);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  box-shadow: var(--shadow-sm);
+}
+
+.helper__bubble::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  bottom: 10px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: 2px solid var(--guide);
+  border-bottom: 2px solid var(--guide);
+  transform: rotate(45deg);
+}
+
+.helper--feedback .helper__bubble {
+  border-color: #e3b9a4;
+  background: #fff4ee;
+}
+
+.helper--feedback .helper__bubble::before {
+  border-color: #e3b9a4;
+}
+
+/* 연습 화면: 키오스크를 화면 가득 */
+.app--immersive {
+  background: #2b2b30;
+}
+
+.app--immersive .content {
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.app--immersive .progress-bar__now,
+.app--immersive .mission-mini {
+  color: #ffffff;
+}
+
+.app--immersive .progress-bar__seg {
+  color: #d6d6dc;
+}
+
+.app--immersive .progress-bar__seg.is-now {
+  color: #ffffff;
+}
+
+.app--immersive .progress-bar__count {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.app--immersive .progress-bar__seg::before {
+  background: #55555c;
+}
+
+.app--immersive .progress-bar__seg.is-done::before {
+  background: #6fcf97;
+}
+
+.app--immersive .mission-mini__tag {
+  color: var(--text);
+}
+
+.app--immersive .timer {
+  background: #ffffff;
+}
+
+.app--immersive .notice {
+  background: #2b2b30;
+  color: #d6d6dc;
+}
+
+.app--immersive .machine {
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .app--immersive .machine {
+    margin: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-tap__hint {
+    animation: none;
+  }
+}

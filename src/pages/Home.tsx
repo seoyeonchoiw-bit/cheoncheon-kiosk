@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { MascotArt } from '../art/CafeArt.tsx'
 import Layout from '../components/Layout.tsx'
 import { STATS } from '../data/stats.ts'
 import { getNickname, NICKNAME_MAX, saveNickname } from '../lib/nickname.ts'
@@ -33,7 +34,7 @@ export default function Home() {
     <Layout hideHome>
       <section className="hero">
         <div className="hero__badge" aria-hidden="true">
-          🐢
+          <MascotArt className="hero__mascot" />
         </div>
         <h1 className="hero__title">천천히 키오스크</h1>
         <p className="hero__sub">뒤에 아무도 없어요. 천천히 연습해 보세요.</p>

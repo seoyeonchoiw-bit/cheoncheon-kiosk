@@ -2,6 +2,7 @@ import { CATEGORIES, DESSERT_IDS, LARGE_EXTRA, LEVEL1_MENU_IDS, MENU, STORE_NAME
 import type { MenuItem } from '../data/menu.ts'
 import type { CafeMission } from '../data/missions.ts'
 import { formatWon, hasBatchim, josa } from '../lib/format.ts'
+import { Cookie, Cheesecake, MenuArt, Muffin, SunLogo } from '../art/CafeArt.tsx'
 import KioskButton from './KioskButton.tsx'
 import type { Scenario, Screen, ScreenCtx } from './types.ts'
 
@@ -23,7 +24,9 @@ function itWas(label: string, hint: string): string {
 function Head({ sub }: { sub?: string }) {
   return (
     <div className="kiosk__head">
-      <span className="kiosk__store">☀️ {STORE_NAME}</span>
+      <span className="kiosk__store">
+        <SunLogo /> {STORE_NAME}
+      </span>
       {sub && <span className="kiosk__sub">{sub}</span>}
     </div>
   )
@@ -33,7 +36,7 @@ function MenuCard({ item, ctx }: { item: MenuItem; ctx: ScreenCtx }) {
   return (
     <KioskButton id={item.id} ctx={ctx} className="menu-card">
       <span className="menu-card__emoji" aria-hidden="true">
-        {item.emoji}
+        <MenuArt id={item.id} />
       </span>
       <span className="menu-card__name">{item.name}</span>
       <span className="menu-card__price">{formatWon(item.price)}</span>
@@ -165,11 +168,15 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
           <Head sub={`${drink.name} · 온도를 골라 주세요`} />
           <div className="k-grid">
             <KioskButton id="hot" ctx={ctx} className="k-btn--tall k-btn--warm">
-              <span className="k-emoji" aria-hidden="true">🔥</span>
+              <span className="k-art" aria-hidden="true">
+                <MenuArt id={drink.id} temp="hot" />
+              </span>
               따뜻하게
             </KioskButton>
             <KioskButton id="iced" ctx={ctx} className="k-btn--tall k-btn--cool">
-              <span className="k-emoji" aria-hidden="true">🧊</span>
+              <span className="k-art" aria-hidden="true">
+                <MenuArt id={drink.id} temp="iced" />
+              </span>
               차갑게
             </KioskButton>
           </div>
@@ -189,12 +196,16 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
           <Head sub={`${drink.name} · 크기를 골라 주세요`} />
           <div className="k-grid">
             <KioskButton id="regular" ctx={ctx} className="k-btn--tall">
-              <span className="k-emoji k-emoji--sm" aria-hidden="true">🥤</span>
+              <span className="k-art k-art--sm" aria-hidden="true">
+                <MenuArt id={drink.id} temp={m.temp} />
+              </span>
               보통
               <span className="k-small">+0원</span>
             </KioskButton>
             <KioskButton id="large" ctx={ctx} className="k-btn--tall">
-              <span className="k-emoji" aria-hidden="true">🥤</span>
+              <span className="k-art" aria-hidden="true">
+                <MenuArt id={drink.id} temp={m.temp} />
+              </span>
               크게
               <span className="k-small">+{formatWon(LARGE_EXTRA)}</span>
             </KioskButton>
@@ -223,7 +234,12 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
       <div className="k-popup-wrap">
         <div className="k-popup" role="dialog" aria-label="디저트 권유">
           <p className="k-popup__title">디저트도 함께 드릴까요?</p>
-          <p className="k-popup__text">🧁 🍰 🍪 오늘의 디저트가 있어요</p>
+          <div className="k-popup__art" aria-hidden="true">
+            <Muffin />
+            <Cheesecake />
+            <Cookie />
+          </div>
+          <p className="k-popup__text">오늘의 디저트가 있어요</p>
           <div className="k-grid">
             <KioskButton id="no" ctx={ctx}>
               괜찮아요
@@ -267,9 +283,9 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
       name: drink.name,
       detail: drink.hasOptions ? `${tempLabel} · ${sizeLabel}` : '',
       price: drinkPrice,
-      emoji: drink.emoji,
+      temp: drink.hasOptions ? m.temp : undefined,
     },
-    ...(dessert ? [{ id: dessert.id, name: dessert.name, detail: '', price: dessert.price, emoji: dessert.emoji }] : []),
+    ...(dessert ? [{ id: dessert.id, name: dessert.name, detail: '', price: dessert.price, temp: undefined }] : []),
   ]
   const total = lines.reduce((sum, l) => sum + l.price, 0)
 
@@ -292,10 +308,11 @@ export function buildCafeScenario(m: CafeMission, level: 1 | 2): Scenario {
         <ul className="cart">
           {lines.map((l) => (
             <li key={l.id} className="cart__line">
+              <span className="cart__art" aria-hidden="true">
+                <MenuArt id={l.id} temp={l.temp} />
+              </span>
               <div className="cart__info">
-                <span className="cart__name">
-                  {l.emoji} {l.name}
-                </span>
+                <span className="cart__name">{l.name}</span>
                 {l.detail && <span className="cart__detail">{l.detail}</span>}
                 <span className="cart__price">{formatWon(l.price)}</span>
               </div>

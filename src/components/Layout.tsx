@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { applyBigText, isBigText } from '../lib/bigText.ts'
 import { Link, useNavigate } from 'react-router-dom'
+import { MascotArt } from '../art/CafeArt.tsx'
 
 type LayoutProps = {
   children: ReactNode
@@ -11,21 +12,23 @@ type LayoutProps = {
   onHome?: () => void
   /** 첫 화면에서는 오른쪽 위 버튼을 숨김 */
   hideHome?: boolean
+  /** 연습 화면: 키오스크를 화면 가득 크게 */
+  immersive?: boolean
 }
 
 export const NOTICE_TEXT =
   '학생 해커톤 콘셉트 작품이며, 실제 키오스크나 특정 회사의 서비스가 아닙니다'
 
-export default function Layout({ children, homeLabel = '처음으로', onHome, hideHome }: LayoutProps) {
+export default function Layout({ children, homeLabel = '처음으로', onHome, hideHome, immersive }: LayoutProps) {
   const navigate = useNavigate()
   const [big, setBig] = useState(isBigText)
 
   return (
-    <div className="app">
+    <div className={`app${immersive ? ' app--immersive' : ''}`}>
       <header className="topbar">
         <Link to="/" className="topbar__name">
           <span className="logo-mark" aria-hidden="true">
-            🐢
+            <MascotArt className="logo-mark__img" />
           </span>
           천천히 키오스크
         </Link>

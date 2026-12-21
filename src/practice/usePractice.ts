@@ -88,6 +88,11 @@ export function usePractice(scenario: Scenario, mode: Mode) {
     }),
   }
 
+  /** 대기 화면·미션 카드를 지나 진짜로 시작할 때 시간을 처음부터 잽니다 */
+  const resetClock = useCallback(() => {
+    startedAt.current = Date.now()
+  }, [])
+
   /** 중간에 그만둘 때 저장할 값 */
   const snapshot = (): PracticeResult => ({
     durationSec: Math.max(1, Math.round((Date.now() - startedAt.current) / 1000)),
@@ -106,5 +111,6 @@ export function usePractice(scenario: Scenario, mode: Mode) {
     touched,
     back,
     snapshot,
+    resetClock,
   }
 }
