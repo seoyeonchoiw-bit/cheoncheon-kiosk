@@ -1,0 +1,41 @@
+/* 색·글씨 기준은 docs/PRD.md 6장·9장. 2단계에서 변수로 정리합니다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  background: #fff8ee;
+  color: #2b2118;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.notice {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #5c4a3a;
+}
