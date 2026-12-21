@@ -102,7 +102,7 @@ input {
   padding: 20px 16px 32px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .notice {
@@ -334,5 +334,437 @@ input {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- 키오스크 화면 (가상 가게·역) ---------- */
+.mission-mini {
+  font-size: var(--font-small);
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.kiosk {
+  position: relative;
+  min-height: 360px;
+  padding: 16px;
+  border: 4px solid var(--text);
+  border-radius: 22px;
+  background: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  box-shadow: 0 6px 0 #e8d9c4;
+}
+
+.kiosk__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line-soft);
+}
+
+.kiosk__store {
+  font-size: var(--font-small);
+  font-weight: 800;
+  color: var(--text-soft);
+}
+
+.kiosk__sub,
+.kiosk__question {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.kiosk__question {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.k-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+.k-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--btn-height);
+  padding: 10px 8px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.k-btn:active {
+  transform: scale(0.98);
+}
+
+.k-btn:focus-visible {
+  outline: 4px solid var(--guide);
+  outline-offset: 2px;
+}
+
+.k-btn--tall {
+  min-height: 140px;
+}
+
+.k-btn--warm {
+  border-color: var(--warm);
+  color: var(--warm);
+}
+
+.k-btn--cool {
+  border-color: var(--cool);
+  color: var(--cool);
+}
+
+.k-btn--go {
+  width: 100%;
+  min-height: 72px;
+  background: var(--go);
+  border-color: var(--go-dark);
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.k-emoji {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.k-emoji--sm {
+  font-size: 32px;
+}
+
+.k-small {
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+
+/* 지금 눌러야 할 버튼: 노란 테두리가 천천히 깜빡임 (1.5초) */
+.is-target {
+  box-shadow: 0 0 0 6px var(--guide);
+  animation: target-blink 1.5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes target-blink {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px var(--guide);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(242, 183, 5, 0.25);
+  }
+}
+
+.k-pointer {
+  position: absolute;
+  right: 6px;
+  bottom: -18px;
+  font-size: 40px;
+  animation: pointer-bob 1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pointer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.menu-card {
+  min-height: 130px;
+}
+
+.menu-card__emoji {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.menu-card__name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.menu-card__price {
+  font-size: var(--font-small);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.k-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.k-tab {
+  min-height: 56px;
+  font-size: 18px;
+  padding: 6px 4px;
+}
+
+.k-tab--on {
+  background: var(--text);
+  color: #ffffff;
+}
+
+/* 팝업 창 */
+.k-popup-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(43, 33, 24, 0.45);
+}
+
+.k-popup {
+  width: 100%;
+  padding: 20px 16px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  text-align: center;
+}
+
+.k-popup__title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.k-popup__text {
+  color: var(--text-soft);
+}
+
+/* 장바구니 */
+.cart {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.cart__line {
+  padding: 12px;
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart__name {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.cart__detail,
+.cart__price {
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+.cart__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart__qty {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.k-qty {
+  width: 56px;
+  min-height: 56px;
+  font-size: 28px;
+  padding: 0;
+}
+
+.k-del {
+  margin-left: auto;
+  min-height: 56px;
+  font-size: 18px;
+  padding: 0 14px;
+}
+
+.cart__total {
+  text-align: right;
+  font-size: 22px;
+}
+
+.cart__total strong {
+  font-size: 28px;
+}
+
+/* 카드 넣기 그림 */
+.card-slot {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.card-slot__machine {
+  position: relative;
+  width: 160px;
+  height: 120px;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  background: #f3ebe0;
+  overflow: hidden;
+}
+
+.card-slot__hole {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--text);
+}
+
+.card-slot__card {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  font-size: 48px;
+  transform: translateX(-50%);
+  animation: card-in 2s ease-in-out infinite;
+}
+
+@keyframes card-in {
+  0% {
+    top: 0;
+  }
+  60%,
+  100% {
+    top: 40px;
+  }
+}
+
+/* 틀렸을 때 다정한 말 */
+.feedback {
+  padding: 14px 18px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* 완료 화면 */
+.kiosk--done {
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.receipt {
+  width: 100%;
+  max-width: 260px;
+  padding: 16px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.receipt__store {
+  font-weight: 800;
+}
+
+.receipt__label {
+  font-size: var(--font-small);
+  color: var(--text-soft);
+}
+
+.receipt__no {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.done__title {
+  font-size: var(--font-title);
+  font-weight: 800;
+}
+
+.done__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  width: 100%;
+}
+
+.done__stat {
+  padding: 12px;
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius);
+  font-size: 24px;
+}
+
+.done__stamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--warm);
+  border-radius: 50%;
+  font-size: 28px;
+  transform: rotate(-12deg);
+  animation: stamp-in 0.6s ease-out;
+}
+
+@keyframes stamp-in {
+  0% {
+    transform: scale(2.2) rotate(-12deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
   }
 }
