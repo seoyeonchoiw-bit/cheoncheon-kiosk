@@ -13,9 +13,9 @@
   --line: #2b2118;
   --line-soft: #d9c9b4;
 
-  --go: #1f6b45; /* 다음·주문 (흰 글씨 대비 약 6.6:1) */
-  --go-dark: #16523a;
-  --warm: #b3261e; /* 따뜻하게 */
+  --go: #175a39; /* 다음·주문 (흰 글씨 대비 약 8:1) */
+  --go-dark: #0f4029;
+  --warm: #9a1d16; /* 따뜻하게 */
   --cool: #1d4f91; /* 차갑게 */
   --guide: #f2b705; /* 안내 강조 테두리 */
   --guide-bg: #fff1c2; /* 안내 띠 */
@@ -23,7 +23,7 @@
   --font-body: 20px;
   --font-guide: 24px;
   --font-title: 30px;
-  --font-small: 16px;
+  --font-small: 18px;
 
   --btn-height: 64px;
   --gap: 12px;
