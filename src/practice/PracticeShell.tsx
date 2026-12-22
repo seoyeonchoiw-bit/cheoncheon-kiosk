@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MascotArt } from '../art/CafeArt.tsx'
+import Helper from '../components/Helper.tsx'
 import Layout from '../components/Layout.tsx'
 import StepBar from '../components/StepBar.tsx'
 import { parseSender } from '../data/missions.ts'
 import { formatDuration } from '../lib/format.ts'
 import { callName, getNickname } from '../lib/nickname.ts'
-import { saveRecord } from '../lib/records.ts'
+import { loadRecords, saveRecord } from '../lib/records.ts'
+import { praiseLatest } from '../lib/stats.ts'
 import { absoluteUrl, shareLink } from '../lib/share.ts'
 import type { Mode, Scenario } from './types.ts'
 import { usePractice } from './usePractice.ts'
@@ -39,6 +41,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
   const saved = useRef(false)
   const [saveState, setSaveState] = useState<'saving' | 'online' | 'local'>('saving')
   const [shareMsg, setShareMsg] = useState<string | null>(null)
+  const [praise, setPraise] = useState<string | null>(null)
   // 진짜 키오스크처럼: 대기 화면(광고) → 미션 카드 → 연습 시작
   const [phase, setPhase] = useState<'poster' | 'mission' | 'play'>('poster')
   const orderNo = useMemo(() => String(Math.floor(Math.random() * 900) + 100), [])
@@ -92,7 +95,13 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
       mistakes: p.result.mistakes,
       mistakes_by_step: p.result.mistakesByStep,
       success: true,
-    }).then((r) => setSaveState(r.online ? 'online' : 'local'))
+    })
+      .then((r) => {
+        setSaveState(r.online ? 'online' : 'local')
+        // 방금 기록을 같은 미션의 지난 기록과 비교해 한 줄 칭찬
+        return loadRecords()
+      })
+      .then((l) => setPraise(praiseLatest(l.records)))
   }, [p.result, scenario.kind, mode, level, missionId])
 
   function quit() {
@@ -186,12 +195,17 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
               <strong>{p.result.mistakes}번</strong>
             </div>
           </div>
+          {praise && (
+            <p className="praise" role="status">
+              <span aria-hidden="true">👏</span> {praise}
+            </p>
+          )}
           <p className="done__stamp" aria-label="도장 하나를 받았어요">
             <span className="stamp">{scenario.kind === 'train' ? '🚆' : '☕'}</span> 도장 하나를 받았어요!
           </p>
         </div>
         </div>
-        <Helper tone="guide">{isChallenge ? '도전 성공! 정말 대단하세요! 🏅' : '정말 잘하셨어요! 🎉'}</Helper>
+        <Helper tone="guide" text={isChallenge ? '도전 성공! 정말 대단하세요! 🏅' : '정말 잘하셨어요! 🎉'} />
         <p className="save-note" role="status">
           {saveState === 'saving' && '기록을 저장하고 있어요…'}
           {saveState === 'online' && '✔ 기록을 저장했어요.'}
@@ -242,15 +256,18 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
       )}
 
       {phase !== 'play' ? (
-        <Helper tone="guide">
-          {phase === 'poster'
-            ? '안녕하세요, 저는 천천이예요. 키오스크는 처음에 이런 광고 화면이 나와요. 화면 아무 곳이나 눌러 보세요.'
-            : "미션을 읽어 보시고, 초록색 '시작하기'를 눌러 보세요. 천천히 하셔도 돼요."}
-        </Helper>
+        <Helper
+          tone="guide"
+          text={
+            phase === 'poster'
+              ? '안녕하세요, 저는 천천이예요. 키오스크는 처음에 이런 광고 화면이 나와요. 화면 아무 곳이나 눌러 보세요.'
+              : "미션을 읽어 보시고, 초록색 '시작하기'를 눌러 보세요. 천천히 하셔도 돼요."
+          }
+        />
       ) : p.feedback ? (
-        <Helper tone="feedback">{p.feedback}</Helper>
+        <Helper tone="feedback" text={p.feedback} />
       ) : (
-        p.hintOn && <Helper tone="guide">{p.guideText}</Helper>
+        p.hintOn && <Helper tone="guide" text={p.guideText} />
       )}
 
       <div className={`machine machine--${scenario.kind}`}>
@@ -346,15 +363,5 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
         </button>
       )}
     </Layout>
-  )
-}
-
-/** 도우미 거북이 「천천이」가 말풍선으로 안내 */
-function Helper({ tone, children }: { tone: 'guide' | 'feedback'; children: ReactNode }) {
-  return (
-    <div className={`helper helper--${tone}`} role="status" aria-live="polite">
-      <MascotArt className="helper__mascot" />
-      <p className="helper__bubble">{children}</p>
-    </div>
   )
 }

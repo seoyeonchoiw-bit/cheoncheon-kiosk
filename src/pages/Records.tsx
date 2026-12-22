@@ -6,7 +6,7 @@ import { formatDate, formatDuration } from '../lib/format.ts'
 import { callName, getNickname } from '../lib/nickname.ts'
 import { loadRecords } from '../lib/records.ts'
 import type { LoadResult, PracticeRecord } from '../lib/records.ts'
-import { KIND_NAMES, MODE_NAMES, STEP_NAMES, summarize } from '../lib/stats.ts'
+import { KIND_NAMES, MODE_NAMES, praiseLatest, STEP_NAMES, summarize } from '../lib/stats.ts'
 
 // 화면 5. 결과·내 기록 (docs/PRD.md 6장, 7-6)
 export default function Records() {
@@ -28,6 +28,7 @@ export default function Records() {
   const all: PracticeRecord[] = demo ? demoFor() : (state?.records ?? [])
   const records = tab === 'all' ? all : all.filter((r) => r.kind === tab)
   const s = summarize(records)
+  const praise = praiseLatest(records)
 
   return (
     <Layout>
@@ -78,6 +79,15 @@ export default function Records() {
               </button>
             ))}
           </div>
+
+          {praise && (
+            <p className="praise praise--records" role="status">
+              <span className="praise__label">최근 연습</span>
+              <span>
+                <span aria-hidden="true">👏</span> {praise}
+              </span>
+            </p>
+          )}
 
           <section className="summary" aria-label="요약">
             <div className="card stat">

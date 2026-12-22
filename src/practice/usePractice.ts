@@ -69,7 +69,7 @@ export function usePractice(scenario: Scenario, mode: Mode) {
         const msg = screen.wrong(id, targetIdx)
         setFeedback(mode !== 'guide' && nextWrong === 2 ? `${msg} 힌트를 켜 드릴게요.` : msg)
       } else {
-        setFeedback(`괜찮아요! 천천히 다시 찾아볼까요? 미션: ${scenario.missionText}`)
+        setFeedback('괜찮아요! 천천히 다시 찾아볼까요?')
       }
     },
     [expected, goToScreen, mistakesByStep, mode, result, scenario, screen, screenIdx, screenWrong, targetIdx],

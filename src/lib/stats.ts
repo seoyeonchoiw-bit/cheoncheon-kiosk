@@ -1,3 +1,4 @@
+import { formatDuration } from './format.ts'
 import type { PracticeRecord } from './records.ts'
 
 // 기록 화면 숫자 계산 (docs/PRD.md 7-6). 모두 앱이 직접 센 기록으로만 계산합니다.
@@ -86,4 +87,28 @@ export const MODE_NAMES: Record<string, string> = {
 export const KIND_NAMES: Record<string, string> = {
   cafe: '☕ 카페',
   train: '🚆 기차',
+}
+
+/**
+ * 한 줄 칭찬: 가장 최근 성공 기록을 같은 미션의 바로 앞 성공 기록과 비교 (records는 오래된 순).
+ * 앱이 직접 센 시간·실수만 씁니다. 느려졌거나 실수가 늘었으면 그 숫자는 말하지 않습니다.
+ */
+export function praiseLatest(records: PracticeRecord[]): string | null {
+  const successes = records.filter((r) => r.success)
+  const latest = successes[successes.length - 1]
+  if (!latest) return null
+  const prev = successes
+    .slice(0, -1)
+    .reverse()
+    .find((r) => r.mission_id === latest.mission_id)
+  if (!prev) return '첫 연습을 마쳤어요!'
+
+  const fasterSec = prev.duration_sec - latest.duration_sec
+  const fewer = prev.mistakes - latest.mistakes
+  const parts: string[] = []
+  if (fasterSec > 0) parts.push(`지난번보다 ${formatDuration(fasterSec)} 빨라졌어요`)
+  if (fewer > 0) parts.push(`실수가 ${fewer}번 줄었어요`)
+  if (parts.length > 0) return `${parts.join(', ')}!`
+  if (latest.mistakes === 0) return '이번에도 실수 없이 해내셨어요!'
+  return '지난번처럼 끝까지 해내셨어요. 잘하셨어요!'
 }

@@ -26,11 +26,11 @@ export default function Layout({ children, homeLabel = '처음으로', onHome, h
   return (
     <div className={`app${immersive ? ' app--immersive' : ''}`}>
       <header className="topbar">
-        <Link to="/" className="topbar__name">
+        <Link to="/" className="topbar__name" aria-label="천천히 키오스크 첫 화면으로">
           <span className="logo-mark" aria-hidden="true">
             <MascotArt className="logo-mark__img" />
           </span>
-          천천히 키오스크
+          <span className="topbar__label">천천히 키오스크</span>
         </Link>
         <div className="topbar__right">
         <button
