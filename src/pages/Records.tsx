@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Layout from '../components/Layout.tsx'
 import { DEMO_NICKNAME, demoFor } from '../data/demoRecords.ts'
 import { formatDate, formatDuration } from '../lib/format.ts'
-import { getNickname } from '../lib/nickname.ts'
+import { callName, getNickname } from '../lib/nickname.ts'
 import { loadRecords } from '../lib/records.ts'
 import type { LoadResult, PracticeRecord } from '../lib/records.ts'
 import { KIND_NAMES, MODE_NAMES, STEP_NAMES, summarize } from '../lib/stats.ts'
@@ -24,14 +24,14 @@ export default function Records() {
     load()
   }, [load])
 
-  const nickname = demo ? DEMO_NICKNAME : (getNickname() ?? '손님')
+  const nickname = demo ? DEMO_NICKNAME : getNickname()
   const all: PracticeRecord[] = demo ? demoFor() : (state?.records ?? [])
   const records = tab === 'all' ? all : all.filter((r) => r.kind === tab)
   const s = summarize(records)
 
   return (
     <Layout>
-      <h1 className="title">{nickname}님의 연습 기록</h1>
+      <h1 className="title">{callName(nickname)}의 연습 기록</h1>
 
       {demo && (
         <p className="demo-banner">

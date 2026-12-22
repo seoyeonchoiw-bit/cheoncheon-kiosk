@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { MascotArt } from '../art/CafeArt.tsx'
 import Layout from '../components/Layout.tsx'
 import { STATS } from '../data/stats.ts'
-import { getNickname, NICKNAME_MAX, saveNickname } from '../lib/nickname.ts'
+import { callName, getNickname, NICKNAME_MAX, saveNickname } from '../lib/nickname.ts'
 import { syncNickname, syncPending } from '../lib/records.ts'
 
 // 화면 1. 시작 (docs/PRD.md 6장)
@@ -63,7 +63,7 @@ export default function Home() {
         <>
           <div className="greet">
             <p className="greet__text">
-              <strong>{nickname}</strong>님, 반가워요!
+              <strong>{callName(nickname)}</strong>, 반가워요!
             </p>
             <button
               type="button"

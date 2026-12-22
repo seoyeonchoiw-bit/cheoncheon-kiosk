@@ -20,3 +20,12 @@ export function saveNickname(raw: string): string {
   }
   return name
 }
+
+// 이미 높임말인 기본 이름에는 '님'을 또 붙이지 않습니다. ("손님님" 방지)
+const NO_NIM = new Set([DEFAULT_NICKNAME, '어르신'])
+
+/** 화면에 부를 이름: "봄날할머니" → "봄날할머니님", 비었거나 "손님" → "손님" */
+export function callName(name: string | null | undefined, fallback = DEFAULT_NICKNAME): string {
+  const n = (name ?? '').trim() || fallback
+  return NO_NIM.has(n) ? n : `${n}님`
+}

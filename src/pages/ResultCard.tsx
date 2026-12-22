@@ -2,6 +2,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import Layout from '../components/Layout.tsx'
 import { findAnyMission } from '../data/missions.ts'
 import { formatDuration } from '../lib/format.ts'
+import { callName } from '../lib/nickname.ts'
 import { MODE_NAMES } from '../lib/stats.ts'
 
 // N1. 어르신이 보낸 결과 링크를 가족이 열었을 때 (/r?m=…&n=…&s=…&e=…&mode=…)
@@ -12,7 +13,7 @@ export default function ResultCard() {
   const mission = findAnyMission(params.get('m'))
   const sec = Number(params.get('s'))
   const mistakes = Number(params.get('e'))
-  const nickname = (params.get('n') ?? '').trim().slice(0, 10) || '어르신'
+  const nickname = (params.get('n') ?? '').trim().slice(0, 10)
   const mode = params.get('mode') ?? 'guide'
   const valid = mission && Number.isFinite(sec) && sec > 0 && sec < 86400 && Number.isFinite(mistakes) && mistakes >= 0
 
@@ -25,7 +26,7 @@ export default function ResultCard() {
         </>
       ) : (
         <>
-          <h1 className="title">🎉 {nickname}님이 미션을 해냈어요!</h1>
+          <h1 className="title">🎉 {callName(nickname, '어르신')}이 미션을 해냈어요!</h1>
           <div className="kiosk kiosk--done">
             <div className="card card--mission">
               <span className="card__label">{mission!.kind === 'cafe' ? '☕ 햇살다방' : '🚆 한빛역'} 미션</span>

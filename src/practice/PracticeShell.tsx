@@ -6,7 +6,7 @@ import Layout from '../components/Layout.tsx'
 import StepBar from '../components/StepBar.tsx'
 import { parseSender } from '../data/missions.ts'
 import { formatDuration } from '../lib/format.ts'
-import { getNickname } from '../lib/nickname.ts'
+import { callName, getNickname } from '../lib/nickname.ts'
 import { saveRecord } from '../lib/records.ts'
 import { absoluteUrl, shareLink } from '../lib/share.ts'
 import type { Mode, Scenario } from './types.ts'
@@ -123,7 +123,7 @@ export default function PracticeShell({ scenario, mode, level, missionId, doneAr
     })
     const r = await shareLink(
       '천천히 키오스크 결과',
-      `${nickname}님이 키오스크 미션을 해냈어요! (${formatDuration(p.result.durationSec)}, 실수 ${p.result.mistakes}번)`,
+      `${callName(nickname)}이 키오스크 미션을 해냈어요! (${formatDuration(p.result.durationSec)}, 실수 ${p.result.mistakes}번)`,
       absoluteUrl(`/r?${q.toString()}`),
     )
     setShareMsg(
